@@ -122,6 +122,7 @@ public class Entity {
         return persons.get(choice -1 );
     }
     public static Entity createEnemy(int numberLocation){
+        ArrayList<Entity> enemiesForLocation1 = new ArrayList<>();
 
     }
 }
