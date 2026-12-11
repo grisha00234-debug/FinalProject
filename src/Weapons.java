@@ -20,6 +20,25 @@ public class Weapons {
     public static ArrayList<Weapons> createWeapon(){
         ArrayList<Weapons> weapons = new ArrayList<>();
         weapons.add(new Weapons("Лук ученика", "Дальний", 5, 0, 25, 25));
+        weapons.add(new Weapons("Ржавый меч");
+        weapons.add(new Weapons("Ржавый топор");
+        weapons.add(new Weapons("Посох ученника");
+        weapons.add(new Weapons("Палка");
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+        weapons.add(new Weapons();
+
      return weapons;
     }
     public String getName() {
