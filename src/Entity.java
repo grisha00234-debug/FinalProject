@@ -157,5 +157,6 @@ public class Entity {
         enemiesForLocation5.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
         enemiesForLocation5.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
         enemiesForLocation5.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
+        enemiesForLocation5.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 0));
     }
 }

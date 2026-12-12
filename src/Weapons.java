@@ -20,24 +20,26 @@ public class Weapons {
     public static ArrayList<Weapons> createWeapon(){
         ArrayList<Weapons> weapons = new ArrayList<>();
         weapons.add(new Weapons("Лук ученика", "Дальний", 5, 0, 25, 25));
-        weapons.add(new Weapons("Ржавый меч");
-        weapons.add(new Weapons("Ржавый топор");
-        weapons.add(new Weapons("Посох ученника");
-        weapons.add(new Weapons("Палка");
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
-        weapons.add(new Weapons();
+        weapons.add(new Weapons("Ржавый меч", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Ржавый топор", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Посох ученника", "Дальний" , 0,0,0,0));
+        weapons.add(new Weapons("Палка", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Отполированный меч", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Отполированный топор", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Хороший лук", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Посох стажёра", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Заточенный меч", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Заточенный топор", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Отличный лук", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Посох мага", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Большой меч", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Большой топор", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Лук умельца", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Посох мастера", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Экскалибур", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Axe", "Ближний", 0,0,0,0));
+        weapons.add(new Weapons("Лук драконоубицы", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Посох истинного мага", "Дальний", 0,0,0,0));
 
      return weapons;
     }
