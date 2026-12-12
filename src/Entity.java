@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.Random;
 import java.util.Scanner;
+
 
 public class Entity {
     private String name;
@@ -85,12 +87,13 @@ public class Entity {
     public void setWeapon(Weapons weapon) {
         this.weapon = weapon;
     }
+
     public static Entity createHero(Scanner scanner){
         ArrayList<Entity> persons = new ArrayList<>();
         int choice = 0;
+        persons.add(new Entity("Человек", 1, 0, 10, 10, 10, 6, 10, 10));
         persons.add(new Entity("Эльф", 1, 0, 10, 80, 15, 5, 5, 12));
         persons.add(new Entity("Орк", 1, 0, 10,125, 5, 10, 8, 7));
-        persons.add(new Entity("Человек", 1, 0, 10, 10, 10, 6, 10, 10));
         persons.add(new Entity("Тёмный эльф", 1, 0, 10 ,85, 20, 5, 7, 11));
         persons.add(new Entity("Капибара", 1, 0, 15, 75, 10, 3, 5, 5));
         for (int i = 0; i < persons.size(); i++) {
@@ -124,39 +127,66 @@ public class Entity {
         }
         return persons.get(choice -1 );
     }
-    public static Entity createEnemy(int numberLocation){
-        ArrayList<Entity> enemiesForLocation1 = new ArrayList<>();
-        ArrayList<Entity> enemiesForLocation2 = new ArrayList<>();
-        ArrayList<Entity> enemiesForLocation3 = new ArrayList<>();
-        ArrayList<Entity> enemiesForLocation4 = new ArrayList<>();
-        ArrayList<Entity> enemiesForLocation5 = new ArrayList<>();
+    public static ArrayList<Entity> createEnemy(int numberLocation){
+        Random random = new Random();
+        ArrayList<Entity> pool = new ArrayList<>();
+        ArrayList<Entity> spawnEnemies = new ArrayList<>();
+        switch (numberLocation) {
+            case 1:
+                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
+                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 0));
+                break;
+            case 2:
+                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 0));
+                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 0));
+                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 0));
+                break;
+            case 3:
+                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 0));
+                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 0));
+                break;
+            case 4:
+                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 0));
+                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
+                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
+                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
+                break;
+            case 5:
+                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
+                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 0));
+                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 0));
+                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 0));
+                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 0));
+                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 0));
+                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 0));
+                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 0));
+                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
+                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
+                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
+                pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 0));
+                break;
+            default:
+                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
+                break;
+        }
+        int minEnemies = 1;
+        int maxEnemies = 4;
+        int count = random.nextInt(maxEnemies- minEnemies +1) + minEnemies;
+        for (int i = 0; i < count; i++) {
+            Entity template = pool.get(random.nextInt(pool.size()));
+            spawnEnemies.add(new Entity(
+                    template.getName(),
+                    template.getLevel(),
+                    template.getExperience(),
+                    template.getMaxExperience(),
+                    template.getHealth(),
+                    template.getMana(),
+                    template.getArmor(),
+                    template.getDamage(),
+                    template.getSpeed()
+            ));
 
-        enemiesForLocation1.add(new Entity("Слайм", 1, 0 , 0, 20, 0,2,7,0));
-        enemiesForLocation1.add(new Entity("Гоблин", 2 , 0, 0, 10, 0, 3, 5, 0));
-
-        enemiesForLocation2.add(new Entity("Каменный голем", 7, 0,0, 120, 0, 10, 15, 0 ));
-        enemiesForLocation2.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 0));
-        enemiesForLocation2.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 0));
-
-        enemiesForLocation3.add(new Entity("Виверна", 12, 0,0, 50, 0, 5, 17, 0));
-        enemiesForLocation3.add(new Entity("Волк", 10, 0, 0,40, 0, 2, 10, 0));
-
-        enemiesForLocation4.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 0));
-        enemiesForLocation4.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
-        enemiesForLocation4.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
-        enemiesForLocation4.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
-
-        enemiesForLocation5.add(new Entity("Слайм", 1, 0 , 0, 20, 0,2,7,0));
-        enemiesForLocation5.add(new Entity("Гоблин", 2 , 0, 0, 10, 0, 3, 5, 0));
-        enemiesForLocation5.add(new Entity("Каменный голем", 7, 0,0, 120, 0, 10, 15, 0 ));
-        enemiesForLocation5.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 0));
-        enemiesForLocation5.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 0));
-        enemiesForLocation5.add(new Entity("Виверна", 12, 0,0, 50, 0, 5, 17, 0));
-        enemiesForLocation5.add(new Entity("Волк", 10, 0, 0,40, 0, 2, 10, 0));
-        enemiesForLocation5.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 0));
-        enemiesForLocation5.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
-        enemiesForLocation5.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
-        enemiesForLocation5.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
-        enemiesForLocation5.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 0));
+        }
+        return ;
     }
 }
