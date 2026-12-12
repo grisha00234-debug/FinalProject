@@ -163,7 +163,7 @@ public class Entity {
                 pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
                 pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
                 pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
-                pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 0));
+                pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 100));
                 break;
             default:
                 pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
@@ -187,6 +187,6 @@ public class Entity {
             ));
 
         }
-        return ;
+        return spawnEnemies;
     }
 }
