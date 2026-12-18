@@ -93,9 +93,9 @@ public class Entity {
         int choice = 0;
         persons.add(new Entity("Человек", 1, 0, 10, 10, 10, 6, 10, 10));
         persons.add(new Entity("Эльф", 1, 0, 10, 80, 15, 5, 5, 12));
-        persons.add(new Entity("Орк", 1, 0, 10,125, 5, 10, 8, 7));
-        persons.add(new Entity("Тёмный эльф", 1, 0, 10 ,85, 20, 5, 7, 11));
-        persons.add(new Entity("Капибара", 1, 0, 15, 75, 10, 3, 5, 5));
+        persons.add(new Entity("Орк", 1, 0, 10,125, 5, 10, 8, 6));
+        persons.add(new Entity("Тёмный эльф", 1, 0, 10 ,85, 20, 5, 7, 13));
+        persons.add(new Entity("Капибара", 1, 0, 15, 75, 10, 3, 5, 15));
         for (int i = 0; i < persons.size(); i++) {
             Entity person = persons.get(i);
 
@@ -133,40 +133,40 @@ public class Entity {
         ArrayList<Entity> spawnEnemies = new ArrayList<>();
         switch (numberLocation) {
             case 1:
-                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
-                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 0));
+                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
+                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 2));
                 break;
             case 2:
-                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 0));
-                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 0));
-                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 0));
+                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 1));
+                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 3));
+                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 4));
                 break;
             case 3:
-                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 0));
-                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 0));
+                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 5));
+                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 4));
                 break;
             case 4:
-                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 0));
-                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
-                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
-                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
+                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 5));
+                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 3));
+                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 6));
+                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 6));
                 break;
             case 5:
-                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
-                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 0));
-                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 0));
-                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 0));
-                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 0));
-                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 0));
-                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 0));
-                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 0));
-                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 0));
-                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 0));
-                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 0));
+                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
+                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 2));
+                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 1));
+                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 3));
+                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 4));
+                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 5));
+                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 4));
+                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 5));
+                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 3));
+                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 6));
+                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 6));
                 pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 100));
                 break;
             default:
-                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 0));
+                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
                 break;
         }
         int minEnemies = 1;
