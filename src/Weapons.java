@@ -8,38 +8,40 @@ public class Weapons {
     private int manaConsumption;
     private int strength;
     private int maxStrength;
+    private int price;
 
-    public Weapons(String name, String type, int damage, int manaConsumption, int maxStrength, int strength) {
+    public Weapons(String name, String type, int damage, int manaConsumption, int maxStrength, int strength, int price) {
         this.name = name;
         this.type = type;
         this.damage = damage;
         this.manaConsumption = manaConsumption;
         this.maxStrength = maxStrength;
         this.strength = strength;
+        this.price = price;
     }
     public static ArrayList<Weapons> createWeapon(){
         ArrayList<Weapons> weapons = new ArrayList<>();
-        weapons.add(new Weapons("Лук ученика", "Дальний", 5, 0, 25, 25));
-        weapons.add(new Weapons("Ржавый меч", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Ржавый топор", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Посох ученника", "Дальний" , 0,0,0,0));
-        weapons.add(new Weapons("Палка", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Отполированный меч", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Отполированный топор", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Хороший лук", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Посох стажёра", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Заточенный меч", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Заточенный топор", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Отличный лук", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Посох мага", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Большой меч", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Большой топор", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Лук умельца", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Посох мастера", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Экскалибур", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Axe", "Ближний", 0,0,0,0));
-        weapons.add(new Weapons("Лук драконоубицы", "Дальний", 0,0,0,0));
-        weapons.add(new Weapons("Посох истинного мага", "Дальний", 0,0,0,0));
+        weapons.add(new Weapons("Лук ученика", "Дальний", 5, 0, 25, 25,1));
+        weapons.add(new Weapons("Ржавый меч", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Ржавый топор", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Посох ученника", "Дальний" , 0,0,0,0,1));
+        weapons.add(new Weapons("Палка", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Отполированный меч", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Отполированный топор", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Хороший лук", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Посох стажёра", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Заточенный меч", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Заточенный топор", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Отличный лук", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Посох мага", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Большой меч", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Большой топор", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Лук умельца", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Посох мастера", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Экскалибур", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Axe", "Ближний", 0,0,0,0,1));
+        weapons.add(new Weapons("Лук драконоубицы", "Дальний", 0,0,0,0,1));
+        weapons.add(new Weapons("Посох истинного мага", "Дальний", 0,0,0,0,1));
 
      return weapons;
     }
@@ -71,4 +73,11 @@ public class Weapons {
         this.damage = damage;
     }
 
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
+    }
 }

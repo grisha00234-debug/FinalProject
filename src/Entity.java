@@ -15,6 +15,7 @@ public class Entity {
     private int damage;
     private int speed;
     private Weapons weapon;
+    private int money;
 
     public Entity(String name, int level, int experience, int maxExperience, int health, int mana, int armor, int damage, int speed) {
         this.name = name;
@@ -87,7 +88,23 @@ public class Entity {
     public void setWeapon(Weapons weapon) {
         this.weapon = weapon;
     }
+    public int getMoney() {
+        return money;
+    }
+    public void setMoney(int money) {
+        this.money = money;
+    }
 
+    public void addMoney(int amount){
+        this.money += amount;
+    }
+    public int getTotalDamage(){
+        int total = damage ;
+        if(weapon != null){
+            total += weapon.getDamage();
+        }
+        return total;
+    }
     public static Entity createHero(Scanner scanner){
         ArrayList<Entity> persons = new ArrayList<>();
         int choice = 0;
@@ -127,10 +144,8 @@ public class Entity {
         }
         return persons.get(choice -1 );
     }
-    public static ArrayList<Entity> createEnemy(int numberLocation){
-        Random random = new Random();
+    public static ArrayList<Entity> enemyPool(int numberLocation){
         ArrayList<Entity> pool = new ArrayList<>();
-        ArrayList<Entity> spawnEnemies = new ArrayList<>();
         switch (numberLocation) {
             case 1:
                 pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
@@ -163,30 +178,26 @@ public class Entity {
                 pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 3));
                 pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 6));
                 pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 6));
-                pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 100));
                 break;
+
+            case 6:
+                pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 100));
             default:
                 pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
                 break;
         }
-        int minEnemies = 1;
-        int maxEnemies = 4;
-        int count = random.nextInt(maxEnemies- minEnemies +1) + minEnemies;
-        for (int i = 0; i < count; i++) {
-            Entity template = pool.get(random.nextInt(pool.size()));
-            spawnEnemies.add(new Entity(
-                    template.getName(),
-                    template.getLevel(),
-                    template.getExperience(),
-                    template.getMaxExperience(),
-                    template.getHealth(),
-                    template.getMana(),
-                    template.getArmor(),
-                    template.getDamage(),
-                    template.getSpeed()
-            ));
 
-        }
-        return spawnEnemies;
+        return pool;
     }
+    public Entity copy(){
+        return new Entity(name, level,experience,maxExperience,health,mana,armor,damage,speed);
+    }
+    public static boolean hasAliveEnemies(ArrayList<Entity> entities){
+        for (Entity enemy: entities){
+            if (enemy.getHealth() > 0) return true;
+        }
+        return false;
+    }
+
+
 }
