@@ -8,6 +8,7 @@ public class Locations {
     private static final Random RANDOM = new Random();
 
 
+
     public Locations(String name, int numberLocation) {
         this.name = name;
         this.numberLocation = numberLocation;
@@ -18,6 +19,8 @@ public class Locations {
     public int getNumberLocation() {return numberLocation;}
     public ArrayList<Entity> getEnemies() {return enemies;}
     public void setEnemies(ArrayList<Entity> enemies) {this.enemies = enemies;}
+
+
 
     public static ArrayList<Locations> createLocation(){
         ArrayList<Locations> locations = new ArrayList<>();
@@ -30,7 +33,7 @@ public class Locations {
         return locations;
 
     }
-    public ArrayList<Entity> spawnEnemies(int numberLocation){
+        public ArrayList<Entity> spawnEnemies(int numberLocation){
         ArrayList<Entity> pool = Entity.enemyPool(numberLocation);
         int minEnemies =1;
         int maxEnemies = 4;

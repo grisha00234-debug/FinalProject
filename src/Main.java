@@ -100,11 +100,10 @@ public class Main {
                 break;
             }
             locIndex++;
-            if (locIndex <= 6){
-                System.out.println("Все враги в локации побеждены! Переходим дальше...");
-            }else {
+            if (locIndex >=6 ){
                 System.out.println("Поздравляем! Вы прошли игру");
-
+            }else {
+                System.out.println("Все враги на локации побеждены. Идём дальше...");
             }
 
 

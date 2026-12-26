@@ -7,24 +7,18 @@ import java.util.Scanner;
 public class Entity {
     private String name;
     private int level;
-    private int experience;
-    private int maxExperience;
     private int health;
     private int mana;
-    private int armor;
     private int damage;
     private int speed;
     private Weapons weapon;
     private int money;
 
-    public Entity(String name, int level, int experience, int maxExperience, int health, int mana, int armor, int damage, int speed) {
+    public Entity(String name, int level, int health, int mana, int damage, int speed) {
         this.name = name;
         this.level = level;
-        this.experience = experience;
-        this.maxExperience = maxExperience;
         this.health = health;
         this.mana = mana;
-        this.armor = armor;
         this.damage = damage;
         this.speed = speed;
     }
@@ -40,18 +34,6 @@ public class Entity {
     public void setLevel(int level) {
         this.level = level;
     }
-    public int getExperience() {
-        return experience;
-    }
-    public void setExperience(int experience) {
-        this.experience = experience;
-    }
-    public int getMaxExperience() {
-        return maxExperience;
-    }
-    public void setMaxExperience(int maxExperience) {
-        this.maxExperience = maxExperience;
-    }
     public int getHealth() {
         return health;
     }
@@ -63,12 +45,6 @@ public class Entity {
     }
     public void setMana(int mana) {
         this.mana = mana;
-    }
-    public int getArmor() {
-        return armor;
-    }
-    public void setArmor(int armor) {
-        this.armor = armor;
     }
     public int getDamage() {
         return damage;
@@ -108,21 +84,18 @@ public class Entity {
     public static Entity createHero(Scanner scanner){
         ArrayList<Entity> persons = new ArrayList<>();
         int choice = 0;
-        persons.add(new Entity("Человек", 1, 0, 10, 10, 10, 6, 10, 10));
-        persons.add(new Entity("Эльф", 1, 0, 10, 80, 15, 5, 5, 12));
-        persons.add(new Entity("Орк", 1, 0, 10,125, 5, 10, 8, 6));
-        persons.add(new Entity("Тёмный эльф", 1, 0, 10 ,85, 20, 5, 7, 13));
-        persons.add(new Entity("Капибара", 1, 0, 15, 75, 10, 3, 5, 15));
+        persons.add(new Entity("Человек", 1, 100, 100, 10, 10));
+        persons.add(new Entity("Эльф", 1, 125, 125, 10, 15));
+        persons.add(new Entity("Орк", 1, 150, 80,15, 7));
+        persons.add(new Entity("Тёмный эльф", 1, 80, 150 ,10, 20));
+        persons.add(new Entity("Капибара", 1, 75,75 , 7, 99));
         for (int i = 0; i < persons.size(); i++) {
             Entity person = persons.get(i);
 
             System.out.println("[" + (i + 1) + "] Название персонажа: " + person.getName());
             System.out.println("Здоровье: " + person.getHealth());
-            System.out.println("Броня: " + person.getArmor());
             System.out.println("Урон: " + person.getDamage());
             System.out.println("Мана: " + person.getMana());
-            System.out.println("Уровень: " + person.getLevel());
-            System.out.println("Защита: " + person.getArmor());
             System.out.println("Скорость передвижения: " + person.getSpeed());
         }
         System.out.print("Выберите номер персонажа: ");
@@ -148,49 +121,49 @@ public class Entity {
         ArrayList<Entity> pool = new ArrayList<>();
         switch (numberLocation) {
             case 1:
-                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
-                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 2));
+                pool.add(new Entity("Слайм", 1, 5, 0, 5, 1));
+                pool.add(new Entity("Гоблин", 2, 5, 0, 10, 2));
                 break;
             case 2:
-                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 1));
-                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 3));
-                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 4));
+                pool.add(new Entity("Каменный голем", 7, 25, 0, 15, 5));
+                pool.add(new Entity("Скелет", 5, 10, 0, 5, 5));
+                pool.add(new Entity("Скелет-Лучник", 5, 10, 0, 5, 9));
                 break;
             case 3:
-                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 5));
-                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 4));
+                pool.add(new Entity("Виверна", 12, 20, 0, 10, 7));
+                pool.add(new Entity("Волк", 10, 15, 0, 5, 4));
                 break;
             case 4:
-                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 5));
-                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 3));
-                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 6));
-                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 6));
+                pool.add(new Entity("Мицелиевый человек", 15, 50, 0, 10, 10));
+                pool.add(new Entity("Мицелиевый орк", 15, 75, 0, 15, 10));
+                pool.add(new Entity("Мицелиевый эльф", 15, 45, 0, 10, 10));
+                pool.add(new Entity("Мицелиевая собака", 15, 15, 0, 5, 10));
                 break;
             case 5:
-                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
-                pool.add(new Entity("Гоблин", 2, 0, 0, 10, 0, 3, 5, 2));
-                pool.add(new Entity("Каменный голем", 7, 0, 0, 120, 0, 10, 15, 1));
-                pool.add(new Entity("Скелет", 5, 0, 0, 30, 0, 3, 10, 3));
-                pool.add(new Entity("Скелет-Лучник", 5, 0, 0, 30, 0, 3, 12, 4));
-                pool.add(new Entity("Виверна", 12, 0, 0, 50, 0, 5, 17, 5));
-                pool.add(new Entity("Волк", 10, 0, 0, 40, 0, 2, 10, 4));
-                pool.add(new Entity("Мицелиевый человек", 15, 0, 0, 50, 0, 5, 20, 5));
-                pool.add(new Entity("Мицелиевый орк", 15, 0, 0, 75, 0, 7, 45, 3));
-                pool.add(new Entity("Мицелиевый эльф", 15, 0, 0, 45, 0, 7, 30, 6));
-                pool.add(new Entity("Мицелиевая собака", 15, 0, 0, 30, 0, 3, 20, 6));
+                pool.add(new Entity("Слайм", 1, 5, 0, 5, 1));
+                pool.add(new Entity("Гоблин", 2, 5, 0, 10, 2));
+                pool.add(new Entity("Каменный голем", 7, 120, 0, 15, 5));
+                pool.add(new Entity("Скелет", 5, 30, 0, 5, 5));
+                pool.add(new Entity("Скелет-Лучник", 5, 30, 0, 5, 10));
+                pool.add(new Entity("Виверна", 12, 50, 0, 10, 7));
+                pool.add(new Entity("Волк", 10, 40, 0, 5, 4));
+                pool.add(new Entity("Мицелиевый человек", 15, 50, 0, 10, 10));
+                pool.add(new Entity("Мицелиевый орк", 15, 75, 0, 17, 10));
+                pool.add(new Entity("Мицелиевый эльф", 15, 45, 0, 10, 10));
+                pool.add(new Entity("Мицелиевая собака", 15, 15, 0, 5, 10));
                 break;
 
             case 6:
-                pool.add(new Entity("ДРАКОН", 50, 0, 0, 30, 500, 10, 50, 100));
+                pool.add(new Entity("ДРАКОН", 50, 300, 0, 25, 100));
             default:
-                pool.add(new Entity("Слайм", 1, 0, 0, 20, 0, 2, 7, 1));
+                pool.add(new Entity("Слайм", 1, 5, 0, 5, 1));
                 break;
         }
 
         return pool;
     }
     public Entity copy(){
-        return new Entity(name, level,experience,maxExperience,health,mana,armor,damage,speed);
+        return new Entity(name, level,health,mana,damage,speed);
     }
     public static boolean hasAliveEnemies(ArrayList<Entity> entities){
         for (Entity enemy: entities){

@@ -5,6 +5,9 @@ import java.util.Scanner;
 public class Shop {
     private static final int POTION_PRICE = 30;
     private static final int POTION_HEAL = 25;
+    private static final int POTION_MANA = 30;
+    private static final int POTION_SPEED = 10;
+    private static final int POTION_PRICE2 = 100;
 
     private String name;
     private ArrayList<Weapons> weapons;
@@ -27,6 +30,7 @@ public class Shop {
             System.out.println("=== " + name + " ===");
             System.out.println("Ваше золото: " + hero.getMoney());
             System.out.println("Ваше HP: " + hero.getHealth());
+            System.out.println("Ваша Мана: " + hero.getMana());
             if (hero.getWeapon() != null) {
                 System.out.println("Экипировано: " + hero.getWeapon().getName()
                         + " (+" + hero.getWeapon().getDamage() + " урона)");
@@ -35,7 +39,9 @@ public class Shop {
             }
             System.out.println("1 - купить оружие");
             System.out.println("2 - купить зелье лечения (+" + POTION_HEAL + " HP за " + POTION_PRICE + " золота)");
-            System.out.println("3 - выйти");
+            System.out.println("3 - купить зелье маны (+" + POTION_MANA + " маны за " + POTION_PRICE + " золота)");
+            System.out.println("4 - купить зелье скорости (+" + POTION_SPEED + " маны за " + POTION_PRICE2 + " золота)");
+            System.out.println("5 - выйти");
             System.out.print("Ваш выбор: ");
 
             int input = readInt(scanner);
@@ -44,9 +50,15 @@ public class Shop {
                     buyWeapon(hero, scanner);
                     break;
                 case 2:
-                    buyPotion(hero);
+                    buyPotionH(hero);
                     break;
                 case 3:
+                    buyPotionM(hero);
+                    break;
+                case 4:
+                    buyPotionS(hero);
+                    break;
+                case 5:
                     System.out.println("До встречи!");
                     running = false;
                     break;
@@ -97,7 +109,7 @@ public class Shop {
         System.out.println("Вы купили: " + chosen.getName()
                 + " | Осталось золота: " + hero.getMoney());
     }
-    private void buyPotion(Entity hero) {
+    private void buyPotionH(Entity hero) {
         if (hero.getMoney() < POTION_PRICE) {
             System.out.println("Недостаточно золота! Нужно " + POTION_PRICE
                     + ", а у вас " + hero.getMoney() + ".");
@@ -106,6 +118,28 @@ public class Shop {
         hero.setMoney(hero.getMoney() - POTION_PRICE);
         hero.setHealth(hero.getHealth() + POTION_HEAL);
         System.out.println("Вы выпили зелье. HP: " + hero.getHealth()
+                + " | Осталось золота: " + hero.getMoney());
+    }
+    private void buyPotionM(Entity hero) {
+        if (hero.getMoney() < POTION_PRICE) {
+            System.out.println("Недостаточно золота! Нужно " + POTION_PRICE
+                    + ", а у вас " + hero.getMoney() + ".");
+            return;
+        }
+        hero.setMoney(hero.getMoney() - POTION_PRICE);
+        hero.setMana(hero.getMana() + POTION_MANA);
+        System.out.println("Вы выпили зелье. Мана: " + hero.getMana()
+                + " | Осталось золота: " + hero.getMoney());
+    }
+    private void buyPotionS(Entity hero) {
+        if (hero.getMoney() < POTION_PRICE2) {
+            System.out.println("Недостаточно золота! Нужно " + POTION_PRICE2
+                    + ", а у вас " + hero.getMoney() + ".");
+            return;
+        }
+        hero.setMoney(hero.getMoney() - POTION_PRICE2);
+        hero.setSpeed(hero.getSpeed() + POTION_SPEED);
+        System.out.println("Вы выпили зелье. Скорость: " + hero.getSpeed()
                 + " | Осталось золота: " + hero.getMoney());
     }
 
