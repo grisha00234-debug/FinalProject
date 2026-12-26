@@ -155,6 +155,7 @@ public class Entity {
 
             case 6:
                 pool.add(new Entity("ДРАКОН", 50, 300, 0, 25, 100));
+                break;
             default:
                 pool.add(new Entity("Слайм", 1, 5, 0, 5, 1));
                 break;

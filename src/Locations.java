@@ -12,7 +12,7 @@ public class Locations {
     public Locations(String name, int numberLocation) {
         this.name = name;
         this.numberLocation = numberLocation;
-        this.enemies = Entity.enemyPool(numberLocation);
+        this.enemies = spawnEnemies(numberLocation);
 
     }
     public String getName() {return name;}
@@ -29,7 +29,7 @@ public class Locations {
         locations.add(new Locations("Горы", 3));
         locations.add(new Locations("Грибной лес", 4));
         locations.add(new Locations("Замок", 5));
-        locations.add(new Locations("Гноздо дракона", 6));
+        locations.add(new Locations("Гнездо дракона", 6));
         return locations;
 
     }
@@ -41,7 +41,7 @@ public class Locations {
         if (numberLocation != 6){
              count = RANDOM.nextInt(maxEnemies - minEnemies + 1) + minEnemies;
         }else{
-            count =1;
+            count = 1;
         }
         ArrayList<Entity> spawned = new ArrayList<>();
         for (int i = 0; i < count; i++) {
